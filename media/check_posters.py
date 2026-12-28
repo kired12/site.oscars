@@ -54,7 +54,7 @@ def check_poster(session, url):
 def check_urls(urls, pace):
     with requests.Session() as session:
         session.headers.update({
-            "User-Agent": "SvyazanyKinoEducational/6.1 (https://oscars.kired.media/pages/about.html)",
+            "User-Agent": "SvyazanyKinoEducational/6.1 (https://oscars.kired.media/)",
             "Accept": "image/*",
         })
         results = {}

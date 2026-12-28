@@ -28,3 +28,24 @@ venv/
 /media/catalog/request.lock
 /media/catalog/people/
 /media/movies/
+
+# Local runtime assets and derived outputs (not source)
+/dist/
+/media/catalog/editorial/
+/research/*.csv
+/research/**/raw/
+/.runtime/
+/node_modules/
+
+# Research archives and server-only prep utilities
+/data/clean/
+/data/raw/
+/data/info.md
+/research/info.md
+/research/insights.md
+/research/oscar_matches.csv
+/research/methodology-archive.md
+/research/media-attribution.md
+/research/check_circle.cjs
+/research/prepare_extremes.py
+/media/prepare_portrait_focus.py

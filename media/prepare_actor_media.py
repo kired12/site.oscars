@@ -18,7 +18,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 C = ROOT / 'media/catalog'
 CLOCK = C / 'request-state.json'
-AGENT = 'SvyazanyKinoEducational/6.0 (contact: https://oscars.kired.media/pages/about.html)'
+AGENT = 'SvyazanyKinoEducational/6.0 (contact: https://oscars.kired.media/)'
 IMAGE_HOSTS = {'upload.wikimedia.org', 'thumb.wikimedia.org', 'image.tmdb.org'}
 HTTP = requests.Session()
 clock = {}

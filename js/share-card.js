@@ -10,11 +10,36 @@ window.CinemaCard={async make({people,films}){
  function lines(s,x,y,max,size,maxLines=3,color=white,font=body){ctx.font=`500 ${size}px ${font}`;ctx.fillStyle=color;const words=s.split(/\s+/),out=[];let row='';for(const word of words){const next=row?row+' '+word:word;if(row&&ctx.measureText(next).width>max){out.push(row);row=word;}else row=next;}if(row)out.push(row);if(out.length>maxLines){out[maxLines-1]+='…';out.length=maxLines;}out.forEach((line,i)=>{fit(line,x,y+i*size*1.22,max,size,color,500,font);});}
  function line(x,y,x2,y2,color=gold){ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();}
  function disk(x,y){ctx.fillStyle=gold;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();}
- function load(sources){return new Promise(async resolve=>{for(const src of sources||[]){const result=await new Promise(r=>{const im=new Image();if(/^https?:\/\//i.test(src)&&new URL(src,location.href).origin!==location.origin)im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timer);r(v);};const timer=setTimeout(()=>finish(null),3000);im.onload=()=>finish(im);im.onerror=()=>finish(null);im.src=src;});if(result){resolve(result);return;}}resolve(null);});}
- const [portraits,posters]=await Promise.all([Promise.all(people.map(p=>load(p.sources))),Promise.all(films.map(f=>load(f.sources)))]);
+ async function load(sources = []) {
+  for (const src of sources) {
+   const result = await new Promise(resolve => {
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.referrerPolicy = 'no-referrer';
+    const finish = value => {
+     clearTimeout(timer);
+     image.onload = image.onerror = null;
+     resolve(value);
+    };
+    const timer = setTimeout(() => {
+     finish(null);
+     image.removeAttribute('src');
+    }, 6500);
+    image.onload = () => finish(image);
+    image.onerror = () => finish(null);
+    image.src = src;
+   });
+   if (result) return result;
+  }
+  return null;
+ }
+ const [portraits,posters] = await Promise.all([
+  Promise.all(people.map(person => load(person.sources))),
+  Promise.all(films.map(film => film.image || load(film.sources))),
+ ]);
  function photo(im,x,y,w,h,placeholder,contain=false){ctx.fillStyle='#27251f';ctx.fillRect(x,y,w,h);if(im){const scale=contain?Math.min(w/im.naturalWidth,h/im.naturalHeight):Math.max(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*scale,dh=im.naturalHeight*scale;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();}else{ctx.save();ctx.textAlign='center';text(placeholder,x+w/2,y+h*.54,35,gold);ctx.restore();}}
  ctx.fillStyle=ink;ctx.fillRect(0,0,W,H);ctx.fillStyle=gold;ctx.fillRect(52,42,76,5);
- text('Связаны кино',52,117,65,white,600);
+ text('Круг «Оскара»',52,117,65,white,600);
  const ys=films.map(f=>f.year),lo=Math.min(...ys),hi=Math.max(...ys),n=films.length;
  const plural=(v,forms)=>forms[v%100>=11&&v%100<=14?2:v%10===1?0:v%10>=2&&v%10<=4?1:2];
  text(`${n} ${plural(n,['фильм','фильма','фильмов'])}`,54,177,34,gold,500);text(`${hi-lo} ${plural(hi-lo,['год','года','лет'])}`,310,177,34,gold,500);

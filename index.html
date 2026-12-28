@@ -1,69 +1,128 @@
 <!doctype html>
 <html lang="ru">
 <head>
+  <base href="/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Четыре фильма соединяют Джоан Кроуфорд и Энн Хэтэуэй. Насколько тесен круг номинантов на «Оскар»? Проследите 97 лет кино и найдите собственную связь.">
+  <meta name="description" content="Как связаны номинанты на «Оскар»: общие фильмы за 1929–2026 годы.">
   <meta name="theme-color" content="#111111">
-  <link rel="icon" href="data:,">
-  <title>Связаны кино</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Как связаны звёзды «Оскара»?</title>
   <link rel="stylesheet" href="css/oscars.css">
-  <link rel="stylesheet" href="css/navigator.css">
+  <link rel="stylesheet" href="css/navigator.css?v=20261215b">
+  <link rel="stylesheet" href="css/circle.css?v=20261215b">
+  <link rel="stylesheet" href="css/storytelling.css?v=20261215c">
   <script defer src="js/paths.js"></script>
   <script defer src="js/local-portraits.js"></script>
-  <script defer src="js/actor-media.js"></script>
-  <script defer src="js/cinema-motion.js"></script>
-  <script defer src="js/share-card.js"></script>
-  <script defer src="js/navigator.js"></script>
+  <script defer src="js/portrait-focus.js"></script>
+  <script defer src="js/actor-media.js?v=20261215e"></script>
+  <script defer src="js/cinema-motion.js?v=20261215d"></script>
+  <script defer src="js/share-card.js?v=20261212-ruler"></script>
+  <script defer src="js/extremes.js?v=9"></script>
+  <script defer src="js/navigator.js?v=20261216b"></script>
+  <script defer src="js/reel-transition.js?v=20261215c"></script>
+  <script defer src="js/section-links.js?v=2"></script>
 
 
 
+
+  <link rel="stylesheet" href="css/directors-cut.css?v=1">
+<noscript><style>body.story-locked{overflow:auto}body.story-locked main,body.story-locked .finale{display:block;visibility:visible}body.opening-active{overflow:auto}body.opening-active main,body.opening-active .finale{visibility:visible}#play.intro-pending .hero-scene{display:none}.intro-continue{display:none}</style></noscript>
+<link rel="stylesheet" href="css/final-editorial.css?v=4">
 </head>
-<body>
-<a class="skip" href="#story">К истории</a>
-<header class="cover" aria-labelledby="title">
-  <div class="masthead">
-    <span>1929–2026</span>
-    <a class="mast-game" href="pages/about.html">О проекте</a>
-  </div>
-  <figure class="cover-photo cover-photo--left">
-    <picture>
-      <source media="(max-width: 720px)" srcset="media/catalog/editorial/crawford-small.webp">
-      <img src="media/catalog/editorial/crawford.webp" width="920" height="1120" fetchpriority="high" alt="Портрет Джоан Кроуфорд">
-    </picture>
-    <figcaption>Джоан Кроуфорд</figcaption>
-  </figure>
-  <figure class="cover-photo cover-photo--right">
-    <picture>
-      <source media="(max-width: 720px)" srcset="media/catalog/editorial/hathaway-small.webp">
-      <img src="media/catalog/editorial/hathaway.webp" width="920" height="1120" fetchpriority="high" alt="Портрет Энн Хэтэуэй">
-    </picture>
-    <figcaption>Энн Хэтэуэй</figcaption>
-  </figure>
-  <div class="cover-copy">
-    <h1 id="title"><span>Связаны</span> кино</h1>
-    <p>Четыре фильма соединяют <strong>Джоан&nbsp;Кроуфорд</strong> и <strong>Энн&nbsp;Хэтэуэй</strong>. Между первым и последним&nbsp;— 97&nbsp;лет.</p>
-    <p class="cover-context">К объявлению номинантов на «Оскар» 21 января 2027 года выясняем, насколько тесен круг актёров, признанных Академией.</p>
+<body class="opening-active story-locked">
+
+<header class="circle-hero dark intro-pending" id="play" aria-labelledby="title">
+  <div class="wrap hero-inner">
+    <div class="opening-statement" id="opening-statement"><div><h1 id="title"><span class="intro-first">Как связаны звёзды</span><span class="intro-oscar">«Оскара»?</span></h1><p>Мы перенесли идею <a href="https://oracleofbacon.org/" target="_blank" rel="noopener noreferrer">шести рукопожатий</a> в мир кино. Вместо рукопожатия — общий фильм. </p><button class="intro-continue" id="intro-continue" type="button">Проверить</button></div></div>
+    <div class="hero-scene" id="chooser"><h2 class="scene-title" id="scene-title">Как связаны звёзды <span>«Оскара»?</span></h2>
+      <div class="hero-controls">
+        <div class="pick" id="pick-start"></div>
+        <div class="hero-middle"><div class="choice-copy"><p>Попробуем связать двух случайно выбранных номинантов. Или выберите других актёров.</p></div>
+          <div id="search-stage" class="inline-search-stage" hidden>
+            <div id="search-graph" role="group" aria-label="Цепочка общих фильмов"></div>
+            <div class="search-state"><p id="search-caption" role="status">Загрузка графа…</p><button id="skip-animation" type="button" class="quiet" hidden>Пропустить</button></div>
+          </div>
+          <div class="nav-actions">
+            <div class="nav-mode-options" id="nav-mode" role="group" aria-label="Порядок выхода фильмов">
+              <label><input type="radio" name="route-mode" value="free" checked><span>Любые годы</span></label>
+              <label><input type="radio" name="route-mode" value="temporal"><span>По порядку выхода</span></label>
+            </div>
+            <button type="button" id="find-route" class="find" disabled>Как связаны?</button>
+            <button type="button" id="random-pair" class="random-link" disabled><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c4.5 0 7.5 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.7 0 3.2-1.6 4.5-4M14 9c1.2-2 2.4-3 4-3h3m-4-4 4 4-4 4"/></svg>Выбрать случайно</button>
+
+          </div>
+        </div>
+        <div class="pick" id="pick-target"></div>
+      </div>
+      <p class="nav-status" id="nav-status" role="status"></p>
+    </div>
+    <noscript><p>Для интерактивного поиска требуется JavaScript. История 97 лет и исследование доступны ниже.</p></noscript>
   </div>
 </header>
-
 <main id="story" tabindex="-1">
+  <section class="personal-story light" aria-label="Ваш маршрут" id="personal-story" data-section-path="/match">
+    <div class="wrap personal-wrap"><div id="route-placeholder" class="route-placeholder"><p>Чтобы связать двух актёров, иногда достаточно одного общего фильма. Если они никогда не снимались в одной картине, можно найти коллег, которые их соединяют.</p></div>
+      <div id="route-span" hidden></div>
+      <div id="route-editorial" hidden></div>
+      <div id="route-chain" class="personal-reel" hidden></div>
+      <div id="route-output" class="route-output" hidden><div id="route-result" class="route-result" hidden></div></div><div class="route-bridge" id="route-bridge" hidden><h3 id="bridge-title">Насколько необычна эта связь?</h3><p id="bridge-copy">Между двумя актёрами могут лежать десятилетия. Но сколько ещё таких цепочек скрывается в истории «Оскара»?</p></div>
+    </div>
+  </section>
+  <section class="reach dark" data-section-path="/connections" aria-labelledby="reach-title">
+    <div class="wrap reach-layout">
+      <div class="reach-copy">
+
+        <h2 id="reach-title">Связаны кино</h2>
+        <p>В выборке актёрских номинаций за 98 церемоний «Оскара» — 997 человек. Почти все они входят в одну сеть общих фильмов.</p>
+
+      </div>
+      <figure class="reach-figure">
+        <div class="reach-number" id="reach-number" aria-hidden="true">79,12<span>%</span></div>
+        <p class="reach-label" aria-hidden="true">
+          <span id="reach-label-temporal">пар связаны, если годы выхода фильмов идут по порядку</span>
+          <span id="reach-label-free" class="reach-label-inactive">пар связаны, если годы выхода фильмов могут идти в любом порядке</span>
+        </p>
+        <span class="sr" id="reach-status" role="status">79,12% пар связаны, если годы выхода фильмов идут по порядку</span>
+        <div id="reach-dots" class="reach-dots" aria-hidden="true"></div>
+        <div class="nav-mode-options" id="reach-mode" role="group" aria-label="Порядок выхода фильмов в диаграмме">
+          <label><input type="radio" name="reach-mode" value="temporal" checked> <span>По порядку выхода</span></label>
+          <label><input type="radio" name="reach-mode" value="free"> <span>Любые годы</span></label>
+        </div>
+      </figure>
+    </div>
+  </section>
+<section class="extremes light" id="distant" data-section-path="/farthest" aria-labelledby="distant-title"><div class="wrap">
+<div class="extreme-lead"><h2 id="distant-title">Дальше всех</h2><p>Обычно двух номинантов разделяют два или три фильма. Посмотрим, сколько пар требуют более длинного маршрута.</p></div>
+<div class="distance-sequence" id="distance-sequence">
+<div class="distance-pin" id="distance-pin">
+  <div class="distance-chart" id="distance-chart" data-section-path="/distances" data-distance-start="0" data-distance-stop="0"><svg id="distance-plot" role="img" aria-label="Распределение кратчайших маршрутов без ограничения годов: 1 фильм — 23642 пары, 2 — 280068, 3 — 176861, 4 — 12199, 5 — 734, 6 — 17; 2985 пар без маршрута."></svg></div>
+  <div class="distance-number" id="distance-number">17</div>
+  <p class="distance-message" id="distance-message">Столько уникальных пар требуют шести фильмов.</p>
+  <div class="distance-cast" id="distance-cast" data-section-path="/six-films" data-distance-start=".54" data-distance-stop=".8" role="group" aria-label="17 актёров на расстоянии шести фильмов от Ялицы Апарисио"><svg class="distance-lines" id="distance-lines" aria-hidden="true"></svg><div class="distance-row" id="distance-row"><figure class="distance-person"><span class="archive-image" data-initials="ЧЧ"><img alt="Чарли Чаплин" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0000122.jpg"/></span><figcaption>Чарли Чаплин</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="ГГ"><img alt="Грета Гарбо" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0001256.jpg"/></span><figcaption>Грета Гарбо</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="РБ"><img alt="Ричард Бартелмесс" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0001932.jpg"/></span><figcaption>Ричард Бартелмесс</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="ДА"><img alt="Джордж Арлисс" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0002183.jpg"/></span><figcaption>Джордж Арлисс</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="ПК"><img alt="Пегги Касс" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/editorial/peggy-cass.webp"/></span><figcaption>Пегги Касс</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="РЧ"><img alt="Рут Чаттертон" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0154183.jpg"/></span><figcaption>Рут Чаттертон</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="ЛФ"><img alt="Линн Фонтэнн" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0285007.jpg"/></span><figcaption>Линн Фонтэнн</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="ДГ"><img alt="Джанет Гейнор" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0310980.jpg"/></span><figcaption>Джанет Гейнор</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="ЭЯ"><img alt="Эмиль Яннингс" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0417837.jpg"/></span><figcaption>Эмиль Яннингс</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="МК"><img alt="Милица Корьюс" data-fallback-src="media/catalog/editorial/miliza-korjus-fallback.webp" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://m.media-amazon.com/images/M/MV5BZDRiOWEwY2YtZmI2MC00ZTUxLWJhZGEtNjgzNzc1M2M3YTcyXkEyXkFqcGc%40._V1_.jpg"/></span><figcaption>Милица Корьюс</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="АЛ"><img alt="Андреа Лидс" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0498571.jpg"/></span><figcaption>Андреа Лидс</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="ДЛ"><img alt="Джоан Лорринг" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0521156.jpg"/></span><figcaption>Джоан Лорринг</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="АЛ"><img alt="Альфред Лант" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0526795.jpg"/></span><figcaption>Альфред Лант</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="ГМ"><img alt="Грейс Мур" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0601254.jpg"/></span><figcaption>Грейс Мур</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="СП"><img alt="Сьюзан Питерс" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0676688.jpg"/></span><figcaption>Сьюзан Питерс</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="МП"><img alt="Мэри Пикфорд" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0681933.jpg"/></span><figcaption>Мэри Пикфорд</figcaption></figure><figure class="distance-person"><span class="archive-image" data-initials="ЛТ"><img alt="Лоуренс Тиббетт" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0862546.jpg"/></span><figcaption>Лоуренс Тиббетт</figcaption></figure></div><figure class="distance-hub"><span class="archive-image" data-initials="ЯА"><img alt="Ялица Апарисио" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm8611957.png"/></span><figcaption>Ялица Апарисио</figcaption></figure></div>
+  <h3 class="distance-discovery" id="distance-discovery">17 пар — <span>все с Апарисио</span></h3>
+  <div class="distance-roma" id="distance-roma" data-section-path="/roma" data-distance-start=".91" data-distance-stop="1"><div class="distance-roma-visual"><figure class="distance-roma-anchor" aria-hidden="true"><span class="archive-image"></span><figcaption>Ялица Апарисио</figcaption></figure><figure class="distance-roma-poster"><div class="poster" data-extra-poster="tt6155172"></div><figcaption>«Рома», 2018</figcaption></figure><figure><span class="archive-image" data-initials="МД"><img alt="Марина Де Тавира" data-optional-image="" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="media/catalog/people/nm0211920.jpg"/></span><figcaption>Марина де Тавира</figcaption></figure></div><div class="distance-roma-copy"><p>До съёмок в «Роме» Апарисио готовилась стать учительницей. Роль домработницы Клео стала её кинодебютом и принесла номинацию на «Оскар».</p><p>Среди номинантов в этой сети Апарисио напрямую связана только с Мариной де Тавирой, сыгравшей Софию в «Роме». Поэтому все 17 кратчайших маршрутов из шести фильмов начинаются с «Ромы» и проходят через де Тавиру.</p></div></div>
+  <p class="distance-note" id="distance-note">Каждая линия — кратчайший маршрут из шести фильмов.</p>
+</div></div>
+</div></section>
+<section class="exception-sequence" id="exception-sequence" data-section-path="/exceptions" aria-labelledby="exceptions-title"><div class="exception-pin" id="exception-pin"><div class="wrap exception-wrap"><h2 id="exceptions-title">Три исключения</h2><p class="exception-lead">Только для троих из 997 участников этой сети не нашлось связи с остальными — и все они пришли в кино из других сфер искусства.</p><div class="exception-flips"><article class="exception-entry"><button class="exception-flip" type="button" aria-pressed="false" aria-label="Показать фильм: Колетт Маршан"><span class="flip-inner"><span class="flip-face flip-front"><span class="archive-image" data-initials="КМ"><img alt="Колетт Маршан" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://hips.hearstapps.com/digitalspyuk.cdnds.net/15/26/showbiz-colette-marchand.jpg?resize=980%3A%2A"/></span></span><span class="flip-face flip-back"><div class="exception-poster"><div class="poster" data-extra-poster="tt0044926"></div><span class="poster-fallback">Мулен Руж<small>1952</small></span></div></span></span><span class="flip-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 10a7 7 0 0 1 12-5l2 2m0-5v5h-5M19 14a7 7 0 0 1-12 5l-2-2m0 5v-5h5"/></svg></span></button><div class="flip-copy"><div class="flip-bio"><strong>Балет</strong><h3>Колетт Маршан</h3><p>Французская балерина, получившая известность благодаря постановкам хореографа Ролана Пети.</p></div><div class="flip-film" aria-hidden="true"><strong>1953</strong><h3>«Мулен Руж»</h3><p>В картине о художнике Анри де Тулуз-Лотреке Маршан сыграла Мари Шарле, с которой он знакомится на улицах Парижа. Номинация: лучшая женская роль второго плана.</p></div></div></article><article class="exception-entry"><button class="exception-flip" type="button" aria-pressed="false" aria-label="Показать фильм: Ида Каминская"><span class="flip-inner"><span class="flip-face flip-front"><span class="archive-image" data-initials="ИК"><img alt="Ида Каминская" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://api.culture.pl/sites/default/files/styles/440_auto/public/2019-09/ida_kaminska_fot_benedykt_jerzy_dorys_polona-5.jpg?itok=Kiqbdjgs"/></span></span><span class="flip-face flip-back"><div class="exception-poster"><div class="poster" data-extra-poster="tt0059527"></div><span class="poster-fallback">Магазин на площади<small>1965</small></span></div></span></span><span class="flip-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 10a7 7 0 0 1 12-5l2 2m0-5v5h-5M19 14a7 7 0 0 1-12 5l-2-2m0 5v-5h5"/></svg></span></button><div class="flip-copy"><div class="flip-bio"><strong>Театр</strong><h3>Ида Каминская</h3><p>Актриса и режиссёр, посвятившая большую часть карьеры еврейскому театру в Польше.</p></div><div class="flip-film" aria-hidden="true"><strong>1967</strong><h3>«Магазин на площади»</h3><p>В драме о нацистской оккупации Каминская сыграла пожилую еврейскую вдову, владелицу небольшого магазина в Словакии. Номинация: лучшая женская роль.</p></div></div></article><article class="exception-entry"><button class="exception-flip" type="button" aria-pressed="false" aria-label="Показать фильм: Декстер Гордон"><span class="flip-inner"><span class="flip-face flip-front"><span class="archive-image" data-initials="ДГ"><img alt="Декстер Гордон" data-optional-image="" decoding="async" loading="eager" referrerpolicy="no-referrer" src="media/catalog/people/nm0330143.jpg"/></span></span><span class="flip-face flip-back"><div class="exception-poster"><div class="poster" data-extra-poster="tt0090557"></div><span class="poster-fallback">Полночный джаз<small>1986</small></span></div></span></span><span class="flip-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 10a7 7 0 0 1 12-5l2 2m0-5v5h-5M19 14a7 7 0 0 1-12 5l-2-2m0 5v-5h5"/></svg></span></button><div class="flip-copy"><div class="flip-bio"><strong>Джаз</strong><h3>Декстер Гордон</h3><p>Американский саксофонист, один из ведущих джазовых музыкантов эпохи бибопа.</p></div><div class="flip-film" aria-hidden="true"><strong>1987</strong><h3>«Полночный джаз»</h3><p>Гордон сыграл Дейла Тёрнера, американского саксофониста, живущего в Париже и пытающегося справиться с одиночеством и зависимостью. Номинация: лучшая мужская роль.</p></div></div></article></div></div></div></section>
+<section class="historical-intro dark" data-section-path="/history" aria-labelledby="history-title"><div class="wrap history-heading"><div><h2 id="history-title"><span>97 лет.</span><span class="history-second">Четыре фильма.</span></h2><p>В 1929 году прошла первая церемония «Оскара», а в 2026-м — уже 98-я. За это время сменилось несколько поколений кинематографа.</p><p>Чтобы пройти весь этот путь, соединим двух актрис: <strong>Джоан&nbsp;Кроуфорд</strong> и <strong>Энн&nbsp;Хэтэуэй</strong>.</p></div><div class="history-portraits"><figure><img src="media/catalog/editorial/crawford.webp" alt="Джоан Кроуфорд" loading="lazy"><figcaption>Джоан&nbsp;Кроуфорд</figcaption></figure><figure><img src="media/catalog/editorial/color/hathaway.jpg" alt="Энн Хэтэуэй" loading="lazy"><figcaption>Энн&nbsp;Хэтэуэй</figcaption></figure><nav class="cover-ruler" aria-label="Годы исторического маршрута"><a href="/hollywood-revue">1929</a><a href="/we-were-dancing">1942</a><a href="/joe-tynan">1979</a><a href="/prada-sequel">2026</a></nav></div></div></section>
   <section class="reel light" aria-label="Четыре фильма от Джоан Кроуфорд до Энн Хэтэуэй">
     <div class="reel-inner wrap">
       <aside class="reel-nav" aria-label="Годы фильмов маршрута">
 
         <nav class="release-ruler" aria-label="Линейная шкала релизов">
-          <a href="#film-1929" style="--at:0%" aria-current="step">1929</a>
-          <a href="#film-1942" style="--at:13.4021%">1942</a>
-          <a href="#film-1979" style="--at:51.5464%">1979</a>
-          <a href="#film-2026" style="--at:100%">2026</a>
+          <a href="/hollywood-revue" style="--at:0%" aria-current="step">1929</a>
+          <a href="/we-were-dancing" style="--at:13.4021%">1942</a>
+          <a href="/joe-tynan" style="--at:51.5464%">1979</a>
+          <a href="/prada-sequel" style="--at:100%">2026</a>
         </nav>
       </aside>
 
       <div class="reel-frames">
-        <article class="reel-frame is-current" id="film-1929" data-poster-id="tt0019993" data-release="1929" aria-labelledby="caption-1929">
+        <article class="reel-frame is-current" id="film-1929" data-section-path="/hollywood-revue" data-poster-id="tt0019993" data-release="1929" aria-labelledby="caption-1929">
           <div class="cast-portrait">
-            <img src="media/catalog/editorial/crawford-small.webp" width="220" height="270" loading="lazy" decoding="async" alt="">
+            <span class="reel-portrait-media"><img src="media/catalog/editorial/crawford-small.webp" width="220" height="270" loading="lazy" decoding="async" alt=""></span>
             <span>Джоан <br>Кроуфорд</span>
           </div>
           <figure class="reel-film reel-film--wide">
@@ -72,15 +131,15 @@
             <figcaption id="caption-1929"><b>Голливудское ревю 1929 года</b><i lang="en">The Hollywood Revue of 1929</i></figcaption>
           </figure>
           <div class="cast-portrait">
-            <img src="media/catalog/editorial/shearer.webp" width="220" height="270" loading="lazy" decoding="async" alt="">
+            <span class="reel-portrait-media"><img src="media/catalog/editorial/shearer.webp" width="220" height="270" loading="lazy" decoding="async" alt=""></span>
             <span>Норма <br>Ширер</span>
           </div>
           <p>Кроуфорд поёт в музыкальном ревю MGM. В другом номере Норма Ширер играет Джульетту.</p>
         </article>
 
-        <article class="reel-frame" id="film-1942" data-poster-id="tt0035537" data-release="1942" aria-labelledby="caption-1942">
+        <article class="reel-frame" id="film-1942" data-section-path="/we-were-dancing" data-poster-id="tt0035537" data-release="1942" aria-labelledby="caption-1942">
           <div class="cast-portrait">
-            <img src="media/catalog/editorial/shearer.webp" width="220" height="270" loading="lazy" decoding="async" alt="">
+            <span class="reel-portrait-media"><img src="media/catalog/editorial/shearer.webp" width="220" height="270" loading="lazy" decoding="async" alt=""></span>
             <span>Норма <br>Ширер</span>
           </div>
           <figure class="reel-film">
@@ -89,15 +148,15 @@
             <figcaption id="caption-1942"><b>Мы танцевали</b><i lang="en">We Were Dancing</i></figcaption>
           </figure>
           <div class="cast-portrait">
-            <img src="media/catalog/editorial/douglas.webp" width="220" height="270" loading="lazy" decoding="async" alt="">
+            <span class="reel-portrait-media"><img src="media/catalog/editorial/douglas.webp" width="220" height="270" loading="lazy" decoding="async" alt=""></span>
             <span>Мелвин <br>Дуглас</span>
           </div>
           <p>Тринадцать лет спустя Ширер играет в романтической комедии с Мелвином Дугласом.</p>
         </article>
 
-        <article class="reel-frame" id="film-1979" data-poster-id="tt0079875" data-release="1979" aria-labelledby="caption-1979">
+        <article class="reel-frame" id="film-1979" data-section-path="/joe-tynan" data-poster-id="tt0079875" data-release="1979" aria-labelledby="caption-1979">
           <div class="cast-portrait">
-            <img src="media/catalog/editorial/douglas.webp" width="220" height="270" loading="lazy" decoding="async" alt="">
+            <span class="reel-portrait-media"><img src="media/catalog/editorial/douglas.webp" width="220" height="270" loading="lazy" decoding="async" alt=""></span>
             <span>Мелвин <br>Дуглас</span>
           </div>
           <figure class="reel-film">
@@ -106,15 +165,15 @@
             <figcaption id="caption-1979"><b>Соблазнение Джо Тайнана</b><i lang="en">The Seduction of Joe Tynan</i></figcaption>
           </figure>
           <div class="cast-portrait">
-            <img src="media/catalog/editorial/streep.webp" width="220" height="270" loading="lazy" decoding="async" alt="">
+            <span class="reel-portrait-media"><img src="media/catalog/editorial/streep.webp" width="220" height="270" loading="lazy" decoding="async" alt=""></span>
             <span>Мерил <br>Стрип</span>
           </div>
-          <p>37 лет спустя, в политической драме 1979-го в титрах рядом с Дугласом появляется Мерил Стрип.</p>
+          <p>37 лет спустя в политической драме 1979-го в титрах рядом с Дугласом появляется Мерил Стрип.</p>
         </article>
 
-        <article class="reel-frame" id="film-2026" data-poster-id="tt33612209" data-release="2026" aria-labelledby="caption-2026">
+        <article class="reel-frame" id="film-2026" data-section-path="/prada-sequel" data-poster-id="tt33612209" data-release="2026" aria-labelledby="caption-2026">
           <div class="cast-portrait">
-            <img src="media/catalog/editorial/streep.webp" width="220" height="270" loading="lazy" decoding="async" alt="">
+            <span class="reel-portrait-media"><img src="media/catalog/editorial/streep.webp" width="220" height="270" loading="lazy" decoding="async" alt=""></span>
             <span>Мерил <br>Стрип</span>
           </div>
           <figure class="reel-film">
@@ -123,60 +182,11 @@
             <figcaption id="caption-2026"><b>Дьявол носит Prada 2</b><i lang="en">The Devil Wears Prada 2</i></figcaption>
           </figure>
           <div class="cast-portrait">
-            <img src="media/catalog/editorial/hathaway-small.webp" width="220" height="270" loading="lazy" decoding="async" alt="">
+            <span class="reel-portrait-media"><img src="media/catalog/editorial/color/hathaway.jpg" width="220" height="270" loading="lazy" decoding="async" alt=""></span>
             <span>Энн <br>Хэтэуэй</span>
           </div>
           <p>Миранда Пристли и Энди Сакс снова в одной истории. Стрип и Хэтэуэй замыкают цепочку.</p>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="reach dark" aria-labelledby="reach-title">
-    <div class="wrap reach-layout">
-      <div class="reach-copy">
-
-        <h2 id="reach-title">Тесный круг «Оскара»</h2>
-        <p>За 98 церемоний в актёрский круг «Оскара» вошли 997 человек. Почти 97% пар в этом круге разделяют не больше трёх фильмов. Даже через десятилетия кино остаётся тесной сетью.</p>
-
-      </div>
-      <figure class="reach-figure">
-        <div class="reach-number" id="reach-number" aria-live="polite">99,40<span>%</span></div>
-        <p class="reach-label" id="reach-label">пар номинантов связаны через фильмы</p>
-        <div id="reach-dots" class="reach-dots" aria-hidden="true"></div>
-        <div class="switch" id="reach-mode" aria-label="Условие маршрута: по порядку выхода — каждый следующий фильм вышел не раньше предыдущего"><button type="button" data-mode="free" aria-pressed="true">Любые годы</button><button type="button" data-mode="temporal" aria-pressed="false">По порядку выхода</button></div>
-
-      </figure>
-    </div>
-  </section>
-  <section class="navigator light" id="play" aria-labelledby="nav-title">
-    <div class="wrap nav-wrap">
-      <h2 id="nav-title">А кого соедините вы?</h2>
-      <p class="nav-deck">Выберите двух актёров из истории «Оскара». Мы найдём кратчайшую цепочку общих фильмов.</p>
-      <div class="chooser" id="chooser">
-        <div class="pick" id="pick-start"></div>
-        <div id="route-between" class="route-between">
-          <div class="nav-actions">
-            <div class="nav-switch" id="nav-mode" role="group" aria-label="Порядок выхода фильмов">
-              <button type="button" data-mode="free" aria-pressed="true"><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-3-3m3 3-3 3M17 17H7l3 3m-3-3 3-3"/><path d="M4 10v4m16-4v4"/></svg><span>Любые годы</span><i aria-hidden="true"></i></button>
-              <button type="button" data-mode="temporal" aria-pressed="false" title="Каждый следующий фильм вышел не раньше предыдущего"><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>По порядку выхода</span><i aria-hidden="true"></i></button>
-            </div>
-            <button type="button" id="find-route" class="find" disabled><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h2l2.5-5 2.5 5h2"/></svg><span>Найти связь</span><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
-            <button type="button" id="random-pair" class="quiet" disabled><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c4.5 0 7.5 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.7 0 3.2-1.6 4.5-4M14 9c1.2-2 2.4-3 4-3h3m-4-4 4 4-4 4"/></svg><span>Случайная пара</span></button>
-          </div>
-        </div>
-        <div class="pick" id="pick-target"></div>
-      </div>
-      <div id="route-span" hidden></div>
-      <div id="route-chain" class="personal-reel" hidden></div>
-      <p class="nav-status" id="nav-status" role="status">Загрузка графа…</p>
-      <noscript><p>Для интерактивного поиска требуется JavaScript.</p></noscript>
-      <div id="route-output" class="route-output" hidden>
-        <dialog id="search-stage" class="search-stage" aria-label="Построение маршрута">
-          <svg id="search-graph" role="img" aria-label="Фактические связи вокруг найденного маршрута" viewBox="0 0 900 320"></svg>
-          <div class="search-bottom"><p id="search-caption">Раскрываем связи через фильмы…</p><button class="quiet" id="skip-animation" type="button">Пропустить →</button></div>
-        </dialog>
-        <div id="route-result" class="route-result" hidden></div>
       </div>
     </div>
   </section>
@@ -186,8 +196,8 @@
   <label class="sr" for="actor-search">Имя актёра</label><input id="actor-search" type="search" placeholder="Имя на русском или английском" autocomplete="off">
   <p id="actor-search-note" class="dialog-note"></p><div id="actor-options" class="actor-options"></div>
 </dialog>
-<dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title"><div class="dialog-header"><h2 id="share-title">Ваш маршрут</h2><button id="share-close" type="button" aria-label="Закрыть">×</button></div><p id="share-note" role="status">Готовим изображение…</p><img id="share-preview" alt="Карточка маршрута для публикации" hidden><div class="share-actions"><a id="share-download" class="find" download="svyazany-kino.png" hidden>Скачать PNG ↓</a><button type="button" class="quiet" id="share-link">Копировать ссылку</button></div></dialog>
-<section class="finale dark" aria-labelledby="finale-title">
+<dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title"><div class="dialog-header"><h2 id="share-title">Ваш маршрут</h2><button id="share-close" type="button" aria-label="Закрыть">×</button></div><p id="share-note" role="status">Готовим изображение…</p><div id="share-preview-slot" class="share-preview-slot"><img id="share-preview" alt="Карточка маршрута для публикации" hidden></div><div class="share-actions"><a id="share-download" class="find" download="oscar-circle.png" hidden>Скачать PNG ↓</a><button type="button" class="quiet" id="share-link">Копировать ссылку</button></div></dialog>
+<section class="finale dark" data-section-path="/next-oscars" aria-labelledby="finale-title">
   <div class="wrap finale-inner">
     <div class="finale-copy">
       <h2 id="finale-title">Кто следующий?</h2>
@@ -195,10 +205,10 @@
       <a class="finale-action" href="https://www.oscars.org/99th-oscars-and-academy-key-dates" target="_blank" rel="noopener noreferrer"><span>К календарю «Оскара»<small>Официальный сайт Академии</small></span><span class="finale-arrow" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 24 24 8M9 8h15v15" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"/></svg></span></a>
     </div>
     <div class="finale-visual">
-      <div class="finale-cast" aria-label="Джек Николсон, Кейт Бланшетт, Сирша Ронан и символическое место для новых номинантов">
+      <div class="finale-cast" aria-label="Джек Николсон, Кейт Бланшетт, Мишель Йео и символическое место для новых номинантов">
         <figure><img src="media/catalog/editorial/nicholson.webp" width="220" height="270" loading="lazy" data-portrait="nicholson" alt="Джек Николсон"></figure>
         <figure><img src="media/catalog/editorial/blanchett.webp" width="220" height="270" loading="lazy" data-portrait="blanchett" alt="Кейт Бланшетт"></figure>
-        <figure><img src="media/catalog/editorial/ronan.webp" width="220" height="270" loading="lazy" data-portrait="ronan" alt="Сирша Ронан"></figure>
+        <figure><img width="220" height="270" loading="lazy" data-finale-actor="nm0000706" alt="Мишель Йео"></figure>
         <div class="finale-next" aria-hidden="true"><span>?</span></div>
       </div>
       <div class="finale-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -206,5 +216,6 @@
     </div>
   </div>
 </section>
+
 </body>
 </html>

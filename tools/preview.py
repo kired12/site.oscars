@@ -1,23 +1,19 @@
 """Локальный предпросмотр сайта с разрешённым списком файлов."""
 import argparse
 import json
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import io
+import route_preview
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = {
-    "/": "index.html",
-    "/pages/about.html": "pages/about.html",
-    "/pages/data.html": "pages/data.html",
-}
-REDIRECTS = {
-    "/about": "/pages/about.html", "/about/": "/pages/about.html",
-    "/data": "/pages/data.html", "/data/": "/pages/data.html",
-}
+SECTION_PATHS = re.findall(r'data-section-path="(/[a-z-]+)"', (ROOT / "index.html").read_text())
+PAGES = dict.fromkeys(["/", "/find", *SECTION_PATHS], "index.html")
 FILES = {
     *PAGES.values(),
-    "data/info.md", "research/info.md", "research/insights.md",
+    "favicon.svg", "data/editorial/actor-forms.json", "data/editorial/stories.json", "data/editorial/extremes.json",
     "research/oscars-output/graph.json", "research/oscars-output/challenges.json",
     "media/catalog/actors.json", "media/catalog/films.json", "media/catalog/names.json",
 }
@@ -25,7 +21,7 @@ for folder, suffixes in (
     ("css", {".css"}),
     ("js", {".js"}),
     ("media/catalog/fonts", {".woff2", ".txt"}),
-    ("media/catalog/editorial", {".webp"}),
+    ("media/catalog/editorial", {".webp", ".png"}),
     ("media/catalog/editorial/color", {".jpg", ".jpeg", ".png", ".webp"}),
 ):
     if (ROOT / folder).is_dir():
@@ -34,6 +30,9 @@ for folder, suffixes in (
             for path in (ROOT / folder).iterdir()
             if path.suffix in suffixes and path.is_file()
         )
+
+
+MEDIA_ALLOWED = {item.get("local") for catalog in ("actors", "films") for item in json.loads((ROOT / "media/catalog" / f"{catalog}.json").read_text()).values()}
 
 
 class PreviewServer(ThreadingHTTPServer):
@@ -46,18 +45,23 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
     def send_head(self):
         path = unquote(urlsplit(self.path).path)
-        if path in REDIRECTS:
-            self.send_response(301)
-            self.send_header("Location", REDIRECTS[path])
-            self.end_headers()
-            return None
-        name = PAGES.get(path, path.lstrip("/"))
+        if path.startswith(('/route/','/preview/')):
+            prefix='preview' if path.startswith('/preview/') else 'route'
+            route=route_preview.parse(path,prefix)
+            if route is None:
+                self.send_error(404); return None
+            try:
+                payload=route_preview.image(*route) if prefix=='preview' else route_preview.page(path,route)
+            except ImportError:
+                self.send_error(503,'Install Pillow to enable image previews');return None
+            self.send_response(200)
+            self.send_header('Content-Type','image/png' if prefix=='preview' else 'text/html; charset=utf-8')
+            self.send_header('Content-Length',str(len(payload)))
+            self.send_header('Cache-Control','public, max-age=3600' if prefix=='preview' else 'no-cache')
+            self.end_headers();return io.BytesIO(payload)
+        name = PAGES.get(path.rstrip("/") or "/", path.lstrip("/"))
         if name.startswith(("media/catalog/people/", "media/movies/")):
-            catalog = "films" if name.startswith("media/movies/") else "actors"
-            records = json.loads((ROOT / "media/catalog" / f"{catalog}.json").read_text())
-            allowed = Path(name).suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"} and any(
-                item.get("local") == name for item in records.values()
-            )
+            allowed = Path(name).suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"} and name in MEDIA_ALLOWED
         else:
             allowed = name in FILES
         target = ROOT / name
